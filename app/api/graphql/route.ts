@@ -2,13 +2,30 @@ import { ApolloServer } from '@apollo/server'
 import { typeDefs } from '@/lib/graphql/schema'
 import { resolvers } from '@/lib/graphql/resolvers'
 import { createContext } from '@/lib/graphql/context'
+import { createComplexityRule } from '@/lib/graphql/query-complexity'
 import { NextRequest } from 'next/server'
 
 const server = new ApolloServer({
 	typeDefs,
 	resolvers,
+	// Add query complexity validation
+	validationRules: [createComplexityRule()],
+	// Complexity monitoring temporarily disabled due to type issues
+	// plugins: [complexityMiddleware],
 	formatError: (error) => {
 		console.error('GraphQL Error:', error)
+
+		// Handle complexity errors specifically
+		if (error.message.includes('complexity')) {
+			return {
+				message: 'Query too complex. Please simplify your request.',
+				extensions: {
+					code: 'QUERY_TOO_COMPLEX',
+					complexity: error.extensions?.complexity,
+				},
+			}
+		}
+
 		return {
 			message: error.message,
 			extensions: {
