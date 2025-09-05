@@ -150,10 +150,41 @@ export const typeDefs = gql`
     status: ReservationStatus
   }
 
+  type CacheStats {
+    totalKeys: Int!
+    propertyKeys: Int!
+    listKeys: Int!
+    message: String!
+  }
+
+  type PerformanceStats {
+    totalOperations: Int!
+    averageResponseTime: Float!
+    successRate: Float!
+    slowOperations: [SlowOperation!]!
+    errorProneOperations: [ErrorProneOperation!]!
+  }
+
+  type SlowOperation {
+    operation: String!
+    averageDuration: Float!
+    count: Int!
+    successRate: Float!
+  }
+
+  type ErrorProneOperation {
+    operation: String!
+    errorRate: Float!
+    count: Int!
+    averageDuration: Float!
+  }
+
   type Query {
     # Properties
     properties(filters: PropertyFilters, pagination: PaginationInput): [Property!]!
     property(id: UUID!): Property
+    searchProperties(query: String!, filters: PropertyFilters, pagination: PaginationInput): [Property!]!
+    agencyProperties(agencyId: UUID!): [Property!]!
     
     # Agencies
     agencies: [Agency!]!
@@ -168,6 +199,10 @@ export const typeDefs = gql`
     reservations: [TourReservation!]!
     reservation(id: UUID!): TourReservation
     myReservations: [TourReservation!]!
+    
+    # Monitoring (Admin only)
+    cacheStats: CacheStats
+    performanceStats: PerformanceStats
   }
 
   type Mutation {
