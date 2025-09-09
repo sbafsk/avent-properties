@@ -6,6 +6,11 @@ import { PerformanceMonitor } from "@/components/ui/performance-monitor"
 import { FavoritesProvider } from "@/hooks/favorites-context"
 import { Toaster } from "sonner"
 
+// Initialize MSW in development
+if (process.env.NODE_ENV === 'development') {
+  require('@/src/mocks/browser')
+}
+
 const playfair = Playfair_Display({
   subsets: ["latin"],
   display: "swap",

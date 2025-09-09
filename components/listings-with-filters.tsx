@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { ListingsFilters } from "@/components/sections/listings-filters";
 import { ListingsResults } from "@/components/sections/listings-results";
@@ -21,7 +21,7 @@ interface ListingsWithFiltersProps {
   initialProperties?: Property[]
 }
 
-export function ListingsWithFilters({ initialProperties }: ListingsWithFiltersProps) {
+const ListingsWithFiltersComponent = ({ initialProperties }: ListingsWithFiltersProps) => {
   const router = useRouter();
 
   // Use advanced properties hook with state reducer pattern
@@ -143,4 +143,7 @@ export function ListingsWithFilters({ initialProperties }: ListingsWithFiltersPr
       />
     </div>
   );
-}
+};
+
+// Optimize with React.memo to prevent unnecessary re-renders
+export const ListingsWithFilters = React.memo(ListingsWithFiltersComponent);

@@ -3,6 +3,9 @@ const nextConfig = {
   // Enable experimental features for better performance
   experimental: {
     optimizePackageImports: ['framer-motion', 'lucide-react'],
+    bundleSizeAnalysis: {
+      openAnalyzer: true,
+    },
     turbo: {
       rules: {
         '*.svg': {
@@ -87,6 +90,16 @@ const nextConfig = {
             chunks: 'all',
             enforce: true,
           },
+        },
+      }
+
+      // Performance budget monitoring
+      config.performance = {
+        maxAssetSize: 500000, // 500KB
+        maxEntrypointSize: 500000, // 500KB
+        hints: 'warning',
+        assetFilter: (assetFilename) => {
+          return !assetFilename.endsWith('.map')
         },
       }
     }

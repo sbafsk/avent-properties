@@ -40,8 +40,18 @@ export async function middleware(request: NextRequest) {
         return NextResponse.redirect(redirectUrl)
     }
 
-    // TODO: Add role-based access control later
-    // For now, allow all authenticated users to access all routes
+    // Role-based access control
+    if (isAdminRoute && user?.role !== 'admin') {
+        const redirectUrl = request.nextUrl.clone()
+        redirectUrl.pathname = '/unauthorized'
+        return NextResponse.redirect(redirectUrl)
+    }
+
+    if (isAgencyRoute && user?.role !== 'agent') {
+        const redirectUrl = request.nextUrl.clone()
+        redirectUrl.pathname = '/unauthorized'
+        return NextResponse.redirect(redirectUrl)
+    }
 
     // If user is authenticated and trying to access auth pages, redirect to dashboard
     if (session && (request.nextUrl.pathname.startsWith('/signin') || request.nextUrl.pathname.startsWith('/signup'))) {

@@ -15,13 +15,13 @@ interface PropertyGridProps {
   className?: string;
 }
 
-export function PropertyGrid({
+const PropertyGridComponent = ({
   properties,
   loading = false,
   error = null,
   onViewDetails,
   className,
-}: PropertyGridProps) {
+}: PropertyGridProps) => {
   // Loading state
   if (loading) {
     return (
@@ -116,4 +116,7 @@ export function PropertyGrid({
       </div>
     </ErrorBoundary>
   );
-}
+};
+
+// Optimize with React.memo to prevent unnecessary re-renders
+export const PropertyGrid = React.memo(PropertyGridComponent);

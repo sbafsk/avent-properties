@@ -26,7 +26,7 @@ interface PropertyCardProps {
  * 
  * @deprecated Consider using PropertyCard compound components directly for more flexibility
  */
-export function PropertyCard({
+const PropertyCardRoot = ({
   id,
   title,
   city,
@@ -41,7 +41,7 @@ export function PropertyCard({
   property_type,
   className,
   onViewDetails,
-}: PropertyCardProps) {
+}: PropertyCardProps) => {
   // Convert props to PropertyData format
   const property: PropertyData = {
     id,
@@ -78,4 +78,7 @@ export function PropertyCard({
       </PropertyCardCompound.Content>
     </PropertyCardCompound>
   );
-}
+};
+
+// Optimize with React.memo to prevent unnecessary re-renders
+export const PropertyCard = React.memo(PropertyCardRoot);
