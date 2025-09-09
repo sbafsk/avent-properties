@@ -7,30 +7,7 @@ global.TextEncoder = TextEncoder;
 // @ts-ignore - Polyfill assignment
 global.TextDecoder = TextDecoder;
 
-// Add Request polyfill if needed
-if (typeof global.Request === 'undefined') {
-    // @ts-ignore - Polyfill assignment
-    global.Request = class Request {
-        constructor(input: any, init?: any) {
-            this.url = typeof input === 'string' ? input : input.url;
-            this.method = init?.method || 'GET';
-            this.headers = new (global.Headers as any)(init?.headers);
-            this.body = init?.body;
-        }
-        url: string;
-        method: string;
-        headers: any;
-        body: any;
-        
-        async json() {
-            return JSON.parse(this.body);
-        }
-        
-        async text() {
-            return this.body;
-        }
-    } as any;
-}
+// Request is provided by whatwg-fetch, no need to polyfill
 
 // Add Response polyfill without importing whatwg-fetch
 if (typeof global.Response === 'undefined') {
