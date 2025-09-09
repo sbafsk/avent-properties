@@ -1,4 +1,11 @@
 import '@testing-library/jest-dom'
+import './polyfills'
+import { server } from './mocks/server'
+
+// Setup MSW server
+beforeAll(() => server.listen())
+afterEach(() => server.resetHandlers())
+afterAll(() => server.close())
 
 // Mock Next.js router
 jest.mock('next/router', () => ({
