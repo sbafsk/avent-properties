@@ -8,9 +8,11 @@ const createJestConfig = nextJest({
 // Add any custom config to be passed to Jest
 const customJestConfig = {
 	setupFilesAfterEnv: ['<rootDir>/__tests__/setup.ts'],
+	setupFiles: ['<rootDir>/__tests__/polyfills.ts'],
 	testEnvironment: 'jest-environment-jsdom',
 	moduleNameMapper: {
 		'^@/(.*)$': '<rootDir>/$1',
+		'^msw/node$': '<rootDir>/node_modules/msw/node',
 	},
 	// Suppress console warnings for act() in tests
 	silent: false,
@@ -25,10 +27,10 @@ const customJestConfig = {
 	],
 	coverageThreshold: {
 		global: {
-			branches: 0,
-			functions: 0,
-			lines: 0,
-			statements: 0,
+			branches: 80,
+			functions: 80,
+			lines: 80,
+			statements: 80,
 		},
 	},
 	testMatch: [
